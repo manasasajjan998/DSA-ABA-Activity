@@ -196,3 +196,240 @@ int main()
 ## 9. Result
 
 Thus, the Stack operations Push, Pop and Display were successfully implemented using an array in C.
+
+
+
+
+
+
+
+
+# PROGRAM 2: CIRCULAR QUEUE IMPLEMENTATION USING ARRAY
+
+## 1. Problem Statement
+
+Write a C program to implement a Circular Queue using an array and perform the following operations:
+- Enqueue (Insertion)
+- Dequeue (Deletion)
+- Display
+
+A Circular Queue is a linear data structure that follows the FIFO (First In, First Out) principle. The last position is connected back to the first position to make efficient use of memory.
+
+## 2. Algorithm
+
+1. Start the program.
+2. Declare an array of size 5.
+3. Initialize `front = -1` and `rear = -1`.
+4. Display the menu with options Enqueue, Dequeue, Display and Exit.
+5. Read the user's choice.
+6. If Enqueue is selected:
+   - Check whether the queue is full.
+   - If full, display Queue Overflow.
+   - Otherwise, insert the element into the queue.
+   - Update the rear position circularly.
+7. If Dequeue is selected:
+   - Check whether the queue is empty.
+   - If empty, display Queue Underflow.
+   - Otherwise, delete the front element.
+   - Update the front position.
+8. If Display is selected:
+   - Check whether the queue is empty.
+   - Otherwise, display all elements in the queue.
+9. If Exit is selected, terminate the program.
+10. Repeat until the user chooses Exit.
+11. Stop.
+
+## 3. Sample Input
+
+```text
+1
+10
+1
+20
+1
+30
+3
+2
+3
+4
+```
+
+## 4. Sample Output
+
+```text
+1. Enqueue
+2. Dequeue
+3. Display
+4. Exit
+
+Enter your choice: 1
+Enter value: 10
+Element inserted successfully
+
+Enter your choice: 1
+Enter value: 20
+Element inserted successfully
+
+Enter your choice: 1
+Enter value: 30
+Element inserted successfully
+
+Enter your choice: 3
+Queue elements are:
+10
+20
+30
+
+Enter your choice: 2
+Deleted element: 10
+
+Enter your choice: 3
+Queue elements are:
+20
+30
+```
+
+## 5. Test Cases
+
+| Test Case | Input / Operation | Expected Result |
+|---|---|---|
+| 1 | Enqueue 10 | Element inserted successfully |
+| 2 | Enqueue 20 | Element inserted successfully |
+| 3 | Display | 10, 20 |
+| 4 | Dequeue | Deleted element: 10 |
+| 5 | Dequeue on empty queue | Queue Underflow |
+| 6 | Insert more than 5 elements | Queue Overflow |
+| 7 | Display empty queue | Queue is empty |
+| 8 | Enter invalid choice | Invalid choice |
+| 9 | Dequeue and enqueue again | Circular reuse of empty position |
+
+## 6. Time Complexity Analysis
+
+- Enqueue Operation: O(1)
+- Dequeue Operation: O(1)
+- Display Operation: O(n)
+
+## 7. Space Complexity Analysis
+
+O(n), where n is the maximum size of the queue.
+
+Here, the maximum queue size is 5.
+
+## 8. Source Code
+
+#include <stdio.h>
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+void enqueue()
+{
+    int value;
+
+    if ((rear + 1) % MAX == front)
+    {
+        printf("Queue is Full\n");
+    }
+    else
+    {
+        printf("Enter value: ");
+        scanf("%d", &value);
+
+        if (front == -1)
+            front = 0;
+
+        rear = (rear + 1) % MAX;
+        queue[rear] = value;
+
+        printf("Element inserted successfully\n");
+    }
+}
+
+void dequeue()
+{
+    if (front == -1)
+    {
+        printf("Queue is Empty\n");
+    }
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+
+        if (front == rear)
+        {
+            front = rear = -1;
+        }
+        else
+        {
+            front = (front + 1) % MAX;
+        }
+    }
+}
+
+void display()
+{
+    int i;
+
+    if (front == -1)
+    {
+        printf("Queue is Empty\n");
+    }
+    else
+    {
+        printf("Queue elements are:\n");
+        i = front;
+
+        while (1)
+        {
+            printf("%d ", queue[i]);
+
+            if (i == rear)
+                break;
+
+            i = (i + 1) % MAX;
+        }
+
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n1. Enqueue\n2. Dequeue\n3. Display\n4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                enqueue();
+                break;
+
+            case 2:
+                dequeue();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+
+
+## 9. Result
+
+Thus, the Circular Queue operations Enqueue, Dequeue and Display are implemented using an array in C.
