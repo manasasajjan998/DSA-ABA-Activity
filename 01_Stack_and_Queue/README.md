@@ -74,16 +74,16 @@ Deleted element: 30
 
 ## 5. Test Cases
 
-| Test Case   | Input / Operation | Expected Result |
-|             |                                     |
-| 1 | Push 10 | Element inserted successfully       |
-| 2 | Push 20 | Element inserted successfully       |
-| 3 | Display | 20, 10                              |
-| 4 | Pop | Deleted element: 20                     |
-| 5 | Pop on empty stack | Stack Underflow          |
-| 6 | Push more than 5 elements | Stack Overflow    |
-| 7 | Display empty stack | Stack is empty          |
-| 8 | Enter invalid choice | Invalid choice         |
+| Test Case | Input / Operation | Expected Result |
+|---|---|---|
+| 1 | Push 10 | Element inserted successfully |
+| 2 | Push 20 | Element inserted successfully |
+| 3 | Display | 20, 10 |
+| 4 | Pop | Deleted element: 20 |
+| 5 | Pop on empty stack | Stack Underflow |
+| 6 | Push more than 5 elements | Stack Overflow |
+| 7 | Display empty stack | Stack is empty |
+| 8 | Enter invalid choice | Invalid choice |
 
 ## 6. Time Complexity Analysis
 
