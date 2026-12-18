@@ -203,17 +203,17 @@ Thus, the Stack operations Push, Pop and Display were successfully implemented u
 
 
 
-
 # PROGRAM 2: CIRCULAR QUEUE IMPLEMENTATION USING ARRAY
 
 ## 1. Problem Statement
 
 Write a C program to implement a Circular Queue using an array and perform the following operations:
+
 - Enqueue (Insertion)
 - Dequeue (Deletion)
 - Display
 
-A Circular Queue is a linear data structure that follows the FIFO (First In, First Out) principle. The last position is connected back to the first position to make efficient use of memory.
+A Circular Queue follows the FIFO (First In, First Out) principle. The last position is connected back to the first position to make efficient use of memory.
 
 ## 2. Algorithm
 
